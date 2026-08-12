@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>VickyMart - Welcome</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f4f4f9;
+            margin: 0;
+            padding: 0;
+        }
+        header {
+            background-color: #2c3e50;
+            color: white;
+            text-align: center;
+            padding: 15px;
+        }
+        .container {
+            width: 350px;
+            margin: 50px auto;
+            background: white;
+            padding: 25px;
+            border-radius: 8px;
+            box-shadow: 0 0 10px rgba(0,0,0,0.1);
+        }
+        .form-group {
+            margin-bottom: 15px;
+        }
+        label {
+            display: block;
+            margin-bottom: 5px;
+            font-weight: bold;
+        }
+        input[type="text"], input[type="email"], input[type="password"] {
+            width: 100%;
+            padding: 8px;
+            box-sizing: border-box;
+            border: 1px solid #ccc;
+            border-radius: 4px;
+        }
+        button {
+            width: 100%;
+            padding: 10px;
+            background-color: #27ae60;
+            color: white;
+            border: none;
+            border-radius: 4px;
+            font-size: 16px;
+            cursor: pointer;
+        }
+        button:hover {
+            background-color: #219150;
+        }
+        .toggle-btn {
+            text-align: center;
+            margin-top: 15px;
+            color: #2980b9;
+            cursor: pointer;
+            text-decoration: underline;
+        }
+        .success-box {
+            display: none;
+            text-align: center;
+            background: #d4edda;
+            color: #155724;
+            padding: 15px;
+            border-radius: 6px;
+            border: 1px solid #c3e6cb;
+            margin-bottom: 15px;
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <h1>VickyMart</h1>
+        <p>Your One-Stop College Store</p>
+    </header>
+
+    
+    <div class="container" id="loginBox">
+        <h2>Login</h2>
+        <form id="loginForm" onsubmit="handleLogin(event)">
+            <div class="form-group">
+                <label for="loginEmail">Email</label>
+                <input type="email" id="loginEmail" required>
+            </div>
+            <div class="form-group">
+                <label for="loginPassword">Password</label>
+                <input type="password" id="loginPassword" required>
+            </div>
+            <button type="submit">Login</button>
+        </form>
+        <div class="toggle-btn" onclick="showRegister()">Don't have an account? Register</div>
+    </div>
+
+    
+    <div class="container" id="registerBox" style="display: none;">
+        <h2>Register</h2>
+        
+        
+        <div id="registerSuccess" class="success-box"></div>
+
+        <form id="registerForm" onsubmit="handleRegister(event)">
+            <div class="form-group">
+                <label for="regName">Full Name</label>
+                <input type="text" id="regName" required>
+            </div>
+            <div class="form-group">
+                <label for="regEmail">Email</label>
+                <input type="email" id="regEmail" required>
+            </div>
+            <div class="form-group">
+                <label for="regPassword">Password</label>
+                <input type="password" id="regPassword" required>
+            </div>
+            <button type="submit">Register</button>
+        </form>
+        <div class="toggle-btn" onclick="showLogin()">Already have an account? Login</div>
+    </div>
+
+    <script>
+        
+        function showRegister() {
+            document.getElementById("loginBox").style.display = "none";
+            document.getElementById("registerBox").style.display = "block";
+        }
+
+        function showLogin() {
+            document.getElementById("registerBox").style.display = "none";
+            document.getElementById("loginBox").style.display = "block";
+        }
+        function handleRegister(event) {
+            event.preventDefault(); 
+            
+            const name = document.getElementById("regName").value;
+            const email = document.getElementById("regEmail").value;
+            const successBox = document.getElementById("registerSuccess");
+
+            successBox.innerHTML = `<strong>Registration Successful!</strong><br>Welcome, ${name}!<br>Email: ${email}`;
+            successBox.style.display = "block";
+
+            document.getElementById("registerForm").reset();
+        }
+        function handleLogin(event) {
+            event.preventDefault();
+            const email = document.getElementById("loginEmail").value;
+            alert("Welcome back to VickyMart, " + email + "!");
+        }
+    </script>
+
+</body>
+</html>
